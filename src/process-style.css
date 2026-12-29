@@ -1,0 +1,21 @@
+/* "How it works": step list on the left, checklist on the right.
+   To undo: remove the process-style.css import in main.jsx. */
+@media(min-width:1001px){
+  main section#process .container{max-width:900px;display:grid;grid-template-columns:1.35fr 1fr;column-gap:32px;align-items:start}
+  main section#process .road-head{grid-column:1/-1;margin-bottom:24px}
+  main section#process h2{font-size:40px;letter-spacing:-1.4px}
+  main section#process .road-head p{max-width:none}
+  main section#process .road-track{margin:0}
+  main section#process .road-track ol{grid-template-columns:1fr;gap:8px}
+  main section#process .road-track li,main section#process .road-track li:nth-child(even){position:relative;margin:0;padding:0;width:auto}
+  main section#process .road-track li .road-num{position:absolute;left:12px;right:auto;top:50%;translate:0 -50%;width:34px;height:34px;font-size:14px}
+  main section#process .road-track li .road-card{padding:11px 16px 11px 60px;border-radius:12px;translate:none;box-shadow:none}
+  main section#process .road-card small{display:none}
+  main section#process .road-card h3{font-size:16px;margin:0 0 2px}
+  main section#process .road-card p{font-size:13px;line-height:1.55}
+  main section#process .road-ready{grid-template-columns:1fr;gap:14px;margin:0;padding:20px;position:sticky;top:90px}
+  main section#process .road-ready h3{font-size:19px}
+  main section#process .road-ready ul{grid-template-columns:1fr;gap:6px}
+  main section#process .road-ready label{font-size:13px;padding:8px 10px}
+  main section#process .road-ready a{margin-top:6px}
+}

@@ -1,0 +1,116 @@
+/* Desktop and laptop: smaller top gaps, and each section sized to the window.
+   Images, boxes and forms shrink; heading and body text keep their size.
+   To undo: remove the sections-desktop.css import in main.jsx. */
+@media(min-width:1001px){
+
+  /* About */
+  main .story-card{max-width:min(420px,58svh)}
+
+  /* Products */
+  main .shelf-head{margin-bottom:12px}
+  main .shelf-tabs{margin-bottom:10px}
+  main .shelf-stage{grid-template-columns:clamp(160px,34svh,280px) minmax(0,1fr) 260px;padding:16px}
+  main .shelf-info{gap:8px}
+  main .shelf-info>a{padding:11px 20px}
+  main .shelf-model .b3{zoom:.75}
+  main .shelf-note{margin-top:8px}
+
+  /* 3D box studio */
+  main .studio-stage{height:clamp(300px,100svh - 120px,520px)}
+  main .studio-panel>p{margin-bottom:14px}
+  main .studio-panel label{margin-bottom:10px}
+
+  /* Materials */
+  main .materials-hero{height:clamp(420px,100svh,640px);min-height:0}
+  main .materials-detail{padding-top:36px;padding-bottom:28px}
+  main .detail-title{margin-bottom:16px}
+  main .detail-art{padding:10px}
+  main .detail-art svg{height:clamp(90px,20svh,170px);width:auto}
+  main .detail-body{padding:16px 20px}
+  main .detail-body p{margin-bottom:10px}
+  main .detail-body a{padding:8px 14px}
+
+  /* Industries */
+  main .uses-head h2{margin-top:0;margin-bottom:8px}
+  main .uses-head h2::after{margin-top:8px}
+  main .uses-head{margin-bottom:16px}
+  main .uses-head p{margin-top:0;margin-bottom:0}
+  main .uses-grid .use-photo img{height:clamp(100px,18svh,190px)}
+  main .uses-grid .use-body{padding:0 16px 12px}
+  main .uses-grid .use-body::before{width:44px;height:44px;margin-top:-22px}
+  main .uses-grid .use-body p{margin-bottom:8px}
+  main .uses-grid .use-body ul{margin-bottom:10px}
+  main .uses-grid .use-body>a{padding-block:8px}
+  main .uses-more{margin-top:14px;padding:12px 16px}
+  main .uses-more h3{margin:0 0 8px}
+  main .uses-more ul{margin:0}
+
+  /* Shop */
+  main .shop h2{margin-bottom:6px}
+  main .shop-intro{margin-bottom:14px}
+  main .shop-grid{gap:16px}
+  main .shop-items{gap:12px}
+  main .shop-items li{padding:12px 16px;gap:4px}
+  main .shop-fields{margin-top:2px}
+  main .shop label{gap:3px}
+  main .shop input,main .shop textarea{padding:6px 10px;font-size:14px}
+  main .shop textarea{height:40px;min-height:40px}
+  main .shop-order{padding:14px 18px;gap:7px}
+  main .shop-send{padding:10px}
+
+  /* Dispatch */
+  main .dispatch-media{margin-top:20px;padding:6px;max-width:760px}
+  main .dispatch-media img{height:clamp(130px,100svh - 480px,380px);width:100%;object-fit:cover}
+  main .dispatch-steps{margin-top:-30px;margin-bottom:8px}
+  main .dispatch-steps li{padding:12px 16px}
+  main .dispatch-steps li::before{width:30px;height:30px;margin-bottom:6px}
+
+  /* How it works: six steps in two rows instead of one long line */
+  main .road-head{margin-bottom:20px}
+  main .road-head h2{margin-bottom:8px}
+  main .road-head h2 em{display:inline}
+  main .road-track{max-width:1100px}
+  main .road-line{display:none}
+  main .road-track ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  main .road-track li,main .road-track li:nth-child(even){width:auto;margin:0;padding:0}
+  main .road-num,main .road-track li:nth-child(even) .road-num{top:10px;left:auto;right:10px;width:32px;height:32px}
+  main .road-card{height:100%;box-sizing:border-box;padding:14px 18px}
+  main .road-ready{max-width:1100px;margin-top:18px;padding:16px 22px;gap:24px}
+  main .road-ready a{margin-top:8px;padding:9px 18px}
+  main .road-ready ul{gap:6px}
+  main .road-ready label{padding:7px 10px}
+
+  /* Questions */
+  main .help-side{margin-bottom:20px}
+  main .help h2{margin:0 0 6px}
+  main .help-side p{margin-bottom:10px}
+  main .help-side a{padding:9px 18px}
+  main .help-item{margin-bottom:10px}
+  main .help-item summary{padding:13px 18px}
+  main .help-item p{padding-bottom:13px}
+
+  /* Box helper */
+  main .helper-card{padding:20px 24px;gap:12px}
+  main .helper-card legend{margin-bottom:6px}
+  main .helper-loads label{padding:8px 12px}
+  main .helper-size input{padding:8px 10px}
+  main .helper-result{padding:10px 14px}
+  main .helper-card button{padding:11px}
+
+  /* Quote form */
+  main .contact-grid{grid-template-columns:.75fr 1.25fr;gap:48px}
+  main .quote-form{padding:18px 26px}
+  main .form-intro{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  main .form-intro h3,main .form-intro p{margin:0}
+  main .quote-form label{gap:3px;margin-bottom:8px}
+  main .quote-form input,main .quote-form select{padding:7px 10px}
+  main .quote-form textarea{padding:7px 10px;height:46px;min-height:46px}
+  main .form-submit{padding-block:11px;margin-top:0}
+  main .form-note{margin:8px 0 0}
+}
+
+/* Slimmer menu bar, so headings sit just below it */
+@media(min-width:1001px){
+  .site-header,.scrolled .site-header{height:70px}
+  .site-header .header-inner,.scrolled .site-header .header-inner{height:70px;min-height:70px;padding-block:0}
+}

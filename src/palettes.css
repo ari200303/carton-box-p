@@ -1,0 +1,77 @@
+/* ===== Colour choices. Emerald is the default; edit the values to make your own. ===== */
+:root,:root[data-palette="emerald"]{
+  --ink:#0b2b24; --ink-deep:#041712; --cobalt:#0f6b52;
+  --marigold:#e0bd6e; --marigold-hover:#eed18f; --shine:#f3dba2; --shade:#c79c48;
+  --band-a:#eef4ee; --band-b:#dde8de; --blue-wash:#e9f0ec; --paper:#f8f9f6;
+  --glow:radial-gradient(ellipse 60% 55% at 85% 0,#1f8a6780,transparent 70%),radial-gradient(ellipse 45% 50% at 0 100%,#e0bd6e26,transparent 70%);
+}
+:root[data-palette="midnight"]{
+  --ink:#0c1530; --ink-deep:#060b1c; --cobalt:#2b4191;
+  --marigold:#d8b46a; --marigold-hover:#e8ca8a; --shine:#ecd29a; --shade:#c9a053;
+  --band-a:#f3eee4; --band-b:#e9e0cf; --blue-wash:#eceef5; --paper:#f8f7f4;
+  --glow:radial-gradient(ellipse 60% 55% at 85% 0,#3652a880,transparent 70%),radial-gradient(ellipse 45% 50% at 0 100%,#d8b46a26,transparent 70%);
+}
+:root[data-palette="plum"]{
+  --ink:#2a1138; --ink-deep:#160720; --cobalt:#7a2f8f;
+  --marigold:#f0b49a; --marigold-hover:#f8cbb7; --shine:#fbd5c3; --shade:#de9275;
+  --band-a:#f6eef5; --band-b:#ebddea; --blue-wash:#f2ebf4; --paper:#faf8fa;
+  --glow:radial-gradient(ellipse 60% 55% at 85% 0,#9b3fae80,transparent 70%),radial-gradient(ellipse 45% 50% at 0 100%,#f0b49a26,transparent 70%);
+}
+
+/* Parts that had fixed colours now follow the chosen palette */
+.section.products,.shop{background:linear-gradient(180deg,var(--band-a),var(--band-b))}
+.journey{background:linear-gradient(180deg,var(--band-b),var(--band-a))}
+.journey-steps li.reveal{box-shadow:0 8px 0 var(--shade),0 26px 40px #0002}
+.materials-shade{background:linear-gradient(90deg,var(--ink-deep) 0%,color-mix(in srgb,var(--ink) 82%,transparent) 45%,transparent 100%)}
+.hero .primary,.material-hero-button,.dispatch-button,.form-submit.button.primary,.shop-send,.helper-card button,.footer-overline a,.quote-bar,.chat-form button{background:linear-gradient(135deg,var(--shine),var(--shade))}
+.products h2 em{color:var(--cobalt)}
+.hero::after,.dispatch::before,.contact::before{background:linear-gradient(90deg,transparent,var(--marigold),transparent)}
+.site-header{border-bottom-color:var(--shade)}
+.site-header::after{background:linear-gradient(90deg,var(--shade),var(--shine))}
+.footer-overline,.footer-bottom{border-color:#ffffff26}
+.footer-social a{border-color:#ffffff40}
+
+/* Colour picker */
+.palette{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:2px;padding:4px;background:#fff;border-radius:40px;box-shadow:0 8px 24px #0004}
+.palette button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer}
+.palette button[aria-pressed="true"]{outline:2px solid #111}
+
+/* Raised 3D buttons */
+.hero .primary,.material-hero-button,.dispatch-button,.shop-send,.helper-card button,.form-submit.button.primary{box-shadow:0 5px 0 color-mix(in srgb,var(--shade) 60%,#000),0 12px 22px #0004;transition:translate .15s,box-shadow .15s,filter .2s}
+.hero .primary:active,.material-hero-button:active,.dispatch-button:active,.shop-send:active,.helper-card button:active,.form-submit.button.primary:active{translate:0 4px;box-shadow:0 1px 0 color-mix(in srgb,var(--shade) 60%,#000)}
+
+/* Floating 3D boxes on the top section */
+.hero-art.photo-hero{position:relative}
+.cube{--s:74px;position:absolute;width:var(--s);height:var(--s);z-index:3;perspective:600px;pointer-events:none;animation:bob 6s ease-in-out infinite}
+.cube>div{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid #7a5229;background:linear-gradient(90deg,transparent 42%,var(--marigold) 42% 58%,transparent 58%) #d7a96f}
+.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2));background-color:#c5945b}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:#b9874f}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:#b9874f}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2));background-color:#ecc693}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#9c6f3e}
+.cube.one{top:-22px;left:-30px}
+.cube.two{--s:46px;right:-6px;bottom:26%;animation-delay:-3s}
+.cube.two>div{animation-duration:13s;animation-direction:reverse}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes bob{50%{translate:0 -16px}}
+@media(max-width:720px){
+  .cube{--s:48px}.cube.one{left:-4px}.cube.two{--s:32px;right:4px}
+  .palette{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .footer{padding-bottom:132px}
+}
+@media(prefers-reduced-motion:reduce){.cube,.cube>div{animation:none}.cube>div{transform:rotateX(-22deg) rotateY(-35deg)}}
+
+/* 3D preview: box colour choices */
+.box-colours{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.box-colours button{border:2px solid #ffffff40;border-radius:30px;background:none;color:#fff;font-size:13px;font-weight:700;padding:9px 16px}
+.box-colours button[aria-pressed="true"]{border-color:var(--marigold);background:#ffffff1f}
+.box-white .face.front{background:#f4f2ec}.box-white .face.right,.box-white .face.left{background:#d9d6cd}.box-white .face.back{background:#e7e4dc}.box-white .face.bottom{background:#c4c0b5}.box-white .face.flap.side{background:#ecebe4}.box-white .face.flap.main{background:linear-gradient(var(--marigold) 0 9%,#fbfaf6 9%)}
+.box-black .face{color:#fff;border-color:#666}.box-black .face.front{background:#2e2e32}.box-black .face.right,.box-black .face.left{background:#1d1d20}.box-black .face.back{background:#27272b}.box-black .face.bottom{background:#121214}.box-black .face.flap.side{background:#38383d}.box-black .face.flap.main{background:linear-gradient(var(--marigold) 0 9%,#45454b 9%)}
+@media(max-width:720px){
+  .cube.one{top:10px;left:8px}
+  .palette button{width:26px;height:26px}
+  .quote-bar.hide~.palette{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+

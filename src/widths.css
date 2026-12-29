@@ -1,0 +1,69 @@
+/* One shared page width for every section, and a hero headline that fits.
+   To undo: remove the widths.css import in main.jsx. */
+@media(min-width:721px){
+  .container{width:min(1360px,calc(100% - 64px))}
+  main .road-track,main .road-ready,main .uses-grid{max-width:none;width:100%}
+}
+
+/* Tablets and small laptops: two columns, so size the headline to its column */
+@media(min-width:721px) and (max-width:1000px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(34px,5vw,50px);letter-spacing:-1.8px}
+}
+
+/* Desktop: centre the hero text beside the box instead of leaving a gap below */
+@media(min-width:1001px) and (min-height:420px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+  .hero .hero-copy{align-self:center;padding:0}
+  .hero h1{font-size:clamp(40px,min(5.6vw,12vh),88px);line-height:1.1}
+  .hero-copy>p:not(.hero-eyebrow){max-width:34em}
+}
+
+/* All sections below the hero: fill the screen with small, equal side gaps.
+   Change --side to make the gaps bigger or smaller. */
+:root{--side:clamp(16px,3vw,48px)}
+main section:not(#home) .container,.footer .container{width:calc(100% - 2 * var(--side));max-width:1720px}
+main .dispatch-media,main .dispatch-steps,main .road-track,main .road-ready,main .uses-grid{max-width:none;width:100%}
+@media(min-width:1001px){
+  main .dispatch-media img{height:clamp(180px,100svh - 440px,460px)}
+}
+
+/* Dispatch: narrower, centred photo and cards */
+main .dispatch-media{max-width:1040px;margin-inline:auto}
+main .dispatch-steps{max-width:980px;margin-inline:auto}
+
+/* Quote form: smaller and compact, clear of the chat button */
+@media(min-width:1001px){
+  main #contact .container.contact-grid{max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px}
+  main #contact .quote-form{padding:16px 22px}
+  main #contact .quote-form input,main #contact .quote-form select,main #contact .quote-form textarea{padding:6px 10px}
+  main #contact .quote-form label{margin-bottom:6px}
+}
+
+/* Products: narrower, centred heading, tabs and product panel */
+main section#products .container{max-width:760px}
+
+/* Products: narrower still, with smaller gaps */
+main section#products .container{max-width:760px}
+main #products .shelf-head{margin-bottom:8px}
+main #products .shelf-tabs{margin-bottom:8px}
+@media(min-width:1001px){
+  main #products .shelf-stage{grid-template-columns:clamp(140px,26svh,185px) minmax(0,1fr) 165px;gap:16px;padding:12px}
+  main #products .shelf-info{gap:6px}
+}
+@media(min-width:1001px){
+  main section#products .shelf-model .b3{zoom:.62}
+  main section#products .shelf-info h3{font-size:24px}
+  main section#products .shelf-head h2{font-size:36px}
+}
+
+/* Box helper: same 760px width as the products section */
+main section#helper .container{max-width:760px}
+@media(min-width:1001px){
+  main section#helper .helper-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px}
+  main section#helper h2{font-size:36px}
+  main section#helper .helper-card{padding:16px 18px;gap:10px}
+  main section#helper .helper-loads{gap:6px}
+  main section#helper .helper-loads label{padding:6px 8px;font-size:13px}
+}
+@media(min-width:1001px){main section#helper h2{letter-spacing:-1.2px}}

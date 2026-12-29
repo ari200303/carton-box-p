@@ -1,0 +1,61 @@
+/* ==========================================================
+   Premium look: midnight navy, champagne gold and ivory.
+   To go back to the previous colours, remove the import of
+   this file in main.jsx.
+   ========================================================== */
+:root{
+  --ink:#0c1530; --ink-deep:#060b1c; --cobalt:#2b4191;
+  --marigold:#d8b46a; --marigold-hover:#e8ca8a;
+  --kraft:#b8925f; --kraft-light:#eee6d8;
+  --paper:#f8f7f4; --blue-wash:#eceef5;
+  --muted:#515a72; --muted-dark:#bcc3da; --line:#e2dfd8;
+  --glow:radial-gradient(ellipse 60% 55% at 85% 0,#3652a880,transparent 70%),radial-gradient(ellipse 45% 50% at 0 100%,#d8b46a26,transparent 70%);
+}
+
+/* Header: frosted glass that tightens as you scroll, with a gold progress line */
+.site-header{background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #d8b46a66;transition:box-shadow .3s}
+.scrolled .site-header{box-shadow:0 10px 30px #0c15301f}
+.site-header::after{content:'';position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:linear-gradient(90deg,#9c7636,#e8ca8a);transform-origin:left;transform:scaleX(var(--progress,0))}
+
+/* Dark sections: soft light instead of stripes */
+.hero,.helper,.studio,.dispatch{background:var(--glow),var(--ink)}
+.section.contact{background:var(--glow),var(--ink)}
+.materials-shade{background:linear-gradient(90deg,#060b1cf7 0%,#0c1530d6 45%,#0c153040 100%)}
+.footer{background:var(--ink-deep);border-top:1px solid #d8b46a55}
+
+/* Light sections: calm ivory and champagne */
+.section.about,.materials-feature{background:var(--paper)}
+.section.products,.shop{background:linear-gradient(180deg,#f3eee4,#e9e0cf)}
+.uses{background:var(--blue-wash)}
+.help{background:var(--paper)}
+.journey{background:linear-gradient(180deg,#e9e0cf,#d9cbb0)}
+.journey h2 em{color:var(--cobalt);text-shadow:none}
+.journey-steps li.reveal{box-shadow:0 8px 0 #b8a27a,0 26px 40px #0c153026}
+
+/* Gold edges in place of the wavy ones */
+.hero::after,.dispatch::before,.contact::before{-webkit-mask:none;mask:none;transform:none;height:1px;background:linear-gradient(90deg,transparent,#d8b46a,transparent)}
+.value-strip{background:var(--ink-deep);color:#fff;border-bottom:1px solid #d8b46a55}
+.value-grid>div{border-color:#d8b46a40}
+.value-grid b{color:var(--marigold)}
+.value-grid small{color:var(--muted-dark)}
+
+/* Finer buttons, cards and type colours */
+.hero h1 em,.dispatch h2 em,.materials-heading h2 em,.contact h2 em,.section.contact h2 em{color:var(--marigold)}
+.hero .primary,.material-hero-button,.dispatch-button,.form-submit.button.primary,.shop-send,.helper-card button,.footer-overline a,.quote-bar,.chat-form button{background:linear-gradient(135deg,#ecd29a,#c9a053);color:var(--ink)}
+.hero .button.primary:hover,.material-hero-button:hover,.dispatch-button:hover,.form-submit.button.primary:hover,.shop-send:hover,.helper-card button:hover{filter:brightness(1.07)}
+.photo-product-card,.use-card,.detail-card,.shop-items li,.help-item{border-color:#e2dfd8;box-shadow:0 2px 4px #0c15300a,0 20px 44px #0c153012}
+.shop-items li.added,.help-item[open]{border-color:var(--kraft)}
+.product-tag,.bulk-note,.journey-steps li span{color:#80602a!important}
+.journey-steps li:hover span{color:var(--marigold)!important}
+.chat-toggle{background:var(--ink);border-color:var(--marigold)}
+
+/* Scrolling */
+.photo-hero>img{translate:0 var(--drift,0px)}
+@media(max-width:720px){.photo-hero>img{translate:none}}
+@media(prefers-reduced-motion:no-preference){
+  .reveal{transition-duration:.9s}
+  @supports (animation-timeline:view()){
+    main h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes rise{from{opacity:.15;translate:0 28px}to{opacity:1;translate:0 0}}
+  }
+}

@@ -1,0 +1,30 @@
+/* Overall look: soft, rounded glass. Colours come from the palette.
+   To undo: remove the look.css import in main.jsx. */
+
+/* rounded corners */
+main :is(.shelf-tabs,.shelf-stage,.helper-card,.road-ready,.quote-form,.dispatch-media,.story-card,.use-card){border-radius:28px!important}
+main :is(.shelf-tabs button,.shelf-slider,.shelf-photo img,.shelf-model,.road-card,.road-ready label,.helper-loads label,.helper-result,.dispatch-media img,.dispatch-steps li,.help-item,.use-photo img),.chat-panel{border-radius:20px!important}
+main :is(.quote-form input,.quote-form select,.quote-form textarea,.helper-size input){border-radius:14px!important}
+
+/* frosted glass on dark sections */
+main :is(.helper-card,.quote-form,.road-ready,.dispatch-steps li,.road-track li .road-card,.road-track li.lit .road-card){
+  background:#ffffff1a!important;color:#fff!important;border:1px solid #ffffff38!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 #ffffff30,0 20px 50px #0004!important}
+main :is(.road-track li.lit .road-card){background:#ffffff30!important;border-color:var(--marigold)!important}
+main :is(.helper-card,.quote-form,.road-ready,.dispatch-steps,.road-track) :is(h3,p,small,legend,label,strong,span,progress){color:#fff}
+main :is(.quote-form input,.quote-form select,.quote-form textarea,.helper-size input){background:#ffffffeb!important;color:var(--ink)!important}
+main .quote-form select option{color:var(--ink)}
+main .road-ready label{border-color:#ffffff38}
+main .road-ready label:has(:checked){background:#ffffff26}
+main :is(.helper-loads label){border-color:#ffffff38;background:#ffffff14}
+main .helper-loads label:has(:checked){background:#ffffff33;border-color:var(--marigold)}
+main .helper-result{background:#ffffff24}
+
+/* frosted glass on light sections */
+main :is(.shelf-tabs,.help-item){background:#ffffffa6!important;border:1px solid #fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 36px #06303f1f}
+
+/* pill buttons */
+body :is(.primary,.material-hero-button,.dispatch-button,.shop-send,.helper-card button,.form-submit.button.primary,.road-ready a,.shelf-info>a,.help-side a){border-radius:999px!important;box-shadow:0 10px 26px #0003!important}
+body :is(.primary,.material-hero-button,.dispatch-button,.shop-send,.helper-card button,.form-submit.button.primary,.road-ready a,.shelf-info>a,.help-side a):hover{translate:0 -2px}
+body .road-ready a{color:var(--ink)!important}
