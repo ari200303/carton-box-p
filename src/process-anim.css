@@ -1,0 +1,73 @@
+/* "How it works": parcel style with animations, in the site colours.
+   To undo: remove the process-anim.css import in main.jsx. */
+#process{--fx:#4fd8c9;--fx-light:#b5f1ea;--soft:#e6f4f6;overflow:hidden}
+
+/* plain line down the middle */
+#process .road-line{width:4px;margin-left:-2px;border-radius:4px;background:#ffffff14;}
+#process .road-line i{border-radius:4px;background:var(--fx)}
+
+/* the travelling box */
+#process .road-box{width:42px;height:36px;margin:-18px 0 0 -21px;border-radius:5px;background:linear-gradient(90deg,transparent 40%,#fff 40% 60%,transparent 60%) var(--fx);box-shadow:inset 0 9px 0 var(--fx-light),0 10px 20px #0008;animation:hop .9s ease-in-out infinite}
+@keyframes hop{50%{translate:0 -5px;rotate:4deg}}
+
+/* step numbers */
+#process .road-num{width:46px;height:46px;right:-23px;border-radius:14px;rotate:45deg;transition:background .3s,border-color .3s,color .3s,scale .4s cubic-bezier(.3,2,.5,1)}
+#process .road-track li:nth-child(even) .road-num{right:auto;left:-23px}
+#process .road-num{font-size:0}
+#process .road-num::before{content:counter(step);font-size:17px;rotate:-45deg}
+#process .road-track ol{counter-reset:none;gap:18px}
+#process .road-track li{counter-increment:step}
+#process .road-track{counter-reset:step}
+#process .road-track li.lit .road-num{scale:1.1;background:var(--fx);border-color:var(--fx);color:var(--ink)}
+#process .road-track li.lit:not(:has(~li.lit)) .road-num{animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 #4fd8c9cc}to{box-shadow:0 0 0 18px #4fd8c900}}
+
+/* cards: an outline until reached, then a cardboard parcel */
+#process .road-track li .road-card{position:relative;border:2px dashed #ffffff40;border-radius:14px;background:#ffffff0a;padding:28px 28px 24px;translate:none;transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s,translate .6s cubic-bezier(.2,.9,.3,1.3),opacity .5s,rotate .3s}
+#process .road-track li.lit .road-card{border:2px solid #fff;background:linear-gradient(160deg,#fff 40%,var(--soft));color:var(--ink);box-shadow:0 8px 0 var(--cobalt),0 24px 40px #0006}
+#process .road-track li.lit .road-card p{color:var(--muted)}
+#process .road-track li .road-card small{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:3px 9px;rotate:-2deg;color:var(--fx)}
+#process .road-track li.lit .road-card small{color:var(--cobalt);animation:stamp .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{scale:2.2;opacity:0;rotate:-14deg}}
+/* packing tape */
+#process .road-card::before{content:"";position:absolute;top:-10px;left:50%;width:96px;height:22px;margin-left:-48px;background:var(--fx);rotate:-2deg;scale:0 1;transition:scale .4s .15s}
+#process .road-track li.lit .road-card::before{scale:1 1}
+@media(hover:hover){#process .road-track li .road-card:hover{rotate:-1deg;translate:0 -6px}}
+
+/* entrance */
+#process[data-anim] .road-track li:not([data-in]) .road-card{opacity:0;translate:-70px 0}
+#process[data-anim] .road-track li:nth-child(even):not([data-in]) .road-card{translate:70px 0}
+
+/* checklist, styled to match the cards */
+#process .road-ready{position:relative;border-radius:18px;background:#fff;border-top:10px solid var(--cobalt);box-shadow:0 24px 50px #0006;transition:opacity .6s,translate .6s}
+#process[data-anim] .road-ready:not([data-in]){opacity:0;translate:0 50px}
+#process .road-ready label{background:#fff;transition:translate .2s,border-color .2s,background-color .2s,opacity .4s}
+#process .road-ready label:hover{translate:0 -3px;border-color:var(--fx)}
+#process .road-ready label:has(:checked){background:var(--soft);border-color:var(--cobalt)}
+#process .road-ready input:checked{animation:tick .4s cubic-bezier(.3,2,.5,1)}
+@keyframes tick{50%{scale:1.45}}
+#process[data-anim] .road-ready li{transition:opacity .4s,translate .4s}
+#process[data-anim] .road-ready:not([data-in]) li{opacity:0;translate:24px 0}
+#process .road-ready li:nth-child(2){transition-delay:.08s}
+#process .road-ready li:nth-child(3){transition-delay:.16s}
+#process .road-ready li:nth-child(4){transition-delay:.24s}
+#process .road-ready li:nth-child(5){transition-delay:.32s}
+#process .road-ready li:nth-child(6){transition-delay:.4s}
+#process .road-ready progress{appearance:none;border:0;height:12px;border-radius:99px;overflow:hidden;background:#d8ebee}
+#process .road-ready progress::-webkit-progress-bar{background:#d8ebee}
+#process .road-ready progress::-webkit-progress-value{background:linear-gradient(90deg,var(--cobalt),var(--fx));border-radius:99px;transition:width .4s}
+#process .road-ready progress::-moz-progress-bar{background:var(--fx)}
+#process .road-ready a{position:relative;overflow:hidden}
+#process .road-ready a::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:#ffffff80;transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{40%,100%{left:130%}}
+#process .road-ready.done a{animation:hop .8s ease-in-out infinite}
+
+@media(max-width:800px){
+  #process .road-line{left:22px}
+  #process .road-num,#process .road-track li:nth-child(even) .road-num{left:0;right:auto}
+  #process .road-track li .road-card{padding:24px 20px 20px}
+  #process[data-anim] .road-track li:not([data-in]) .road-card{translate:40px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  #process *,#process *::before,#process *::after{animation:none!important;transition:none!important}
+}

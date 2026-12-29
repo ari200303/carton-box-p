@@ -32,10 +32,26 @@ export default function Journey() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, []);
 
+  // Slide each card in the first time it scrolls into view.
+  const section = useRef(null);
+  useEffect(() => {
+    const root = section.current;
+    if (!('IntersectionObserver' in window)) return;
+    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.dataset.in = '';
+      watcher.unobserve(entry.target);
+    }), { threshold: 0.2 });
+    root.dataset.anim = '';
+    root.querySelectorAll('.road-track li, .road-ready').forEach(el => watcher.observe(el));
+    return () => watcher.disconnect();
+  }, []);
+
+  const done = ticked.length === checklist.length;
   const toggle = item => setTicked(t => t.includes(item) ? t.filter(x => x !== item) : [...t, item]);
 
   return (
-    <section className="road" id="process">
+    <section className="road" id="process" ref={section}>
       <div className="container">
         <header className="road-head">
           <h2>From your idea <em>to the right box.</em></h2>
@@ -52,10 +68,10 @@ export default function Journey() {
             ))}
           </ol>
         </div>
-        <div className="road-ready">
+        <div className={done ? 'road-ready done' : 'road-ready'}>
           <div>
             <h3>Keep these details ready</h3>
-            <p aria-live="polite">{ticked.length} of {checklist.length} ready</p>
+            <p aria-live="polite">{done ? 'All set. Ready to send!' : `${ticked.length} of ${checklist.length} ready`}</p>
             <progress value={ticked.length} max={checklist.length} aria-label="Details ready" />
             <a href="#contact">Let's get started <span aria-hidden="true">→</span></a>
           </div>

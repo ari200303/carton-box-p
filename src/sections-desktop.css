@@ -65,21 +65,6 @@
   main .dispatch-steps li{padding:12px 16px}
   main .dispatch-steps li::before{width:30px;height:30px;margin-bottom:6px}
 
-  /* How it works: six steps in two rows instead of one long line */
-  main .road-head{margin-bottom:20px}
-  main .road-head h2{margin-bottom:8px}
-  main .road-head h2 em{display:inline}
-  main .road-track{max-width:1100px}
-  main .road-line{display:none}
-  main .road-track ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  main .road-track li,main .road-track li:nth-child(even){width:auto;margin:0;padding:0}
-  main .road-num,main .road-track li:nth-child(even) .road-num{top:10px;left:auto;right:10px;width:32px;height:32px}
-  main .road-card{height:100%;box-sizing:border-box;padding:14px 18px}
-  main .road-ready{max-width:1100px;margin-top:18px;padding:16px 22px;gap:24px}
-  main .road-ready a{margin-top:8px;padding:9px 18px}
-  main .road-ready ul{gap:6px}
-  main .road-ready label{padding:7px 10px}
-
   /* Questions */
   main .help-side{margin-bottom:20px}
   main .help h2{margin:0 0 6px}

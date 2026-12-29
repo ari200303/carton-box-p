@@ -1,0 +1,16 @@
+/* Footer animations. To undo: remove the footer-anim.css import in main.jsx. */
+@media (prefers-reduced-motion:no-preference){
+  /* Columns rise in as they scroll into view (older browsers just show them) */
+  @supports (animation-timeline:view()){
+    .footer-overline,.footer-grid>div,.footer-bottom{animation:footerRise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .footer-grid>div:nth-child(2){animation-range:entry 8% entry 70%}
+    .footer-grid>div:nth-child(3){animation-range:entry 16% entry 80%}
+    .footer-grid>div:nth-child(4){animation-range:entry 24% entry 90%}
+  }
+  /* Hover and keyboard focus: underline grows, link slides */
+  .footer-column>a{width:fit-content;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .3s,translate .3s}
+  .footer-column>a:hover,.footer-column>a:focus-visible{background-size:100% 1px;translate:4px 0}
+  .footer-overline a,.footer-social a,.footer-bottom>a{transition:translate .25s}
+  .footer-overline a:hover,.footer-social a:hover,.footer-bottom>a:hover{translate:0 -3px}
+}
+@keyframes footerRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}

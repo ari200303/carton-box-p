@@ -1,0 +1,56 @@
+/* Hero on phones and tablets.
+   To undo: remove the hero-mobile.css import in main.jsx. */
+
+/* Phones */
+@media(max-width:720px){
+  .hero{padding-bottom:52px}
+  .hero-grid{min-height:0}
+  .hero-copy{padding:14px 0 0}
+  .hero-eyebrow{font-size:12px;letter-spacing:1px}
+  .hero h1{font-size:clamp(38px,11.5vw,58px);letter-spacing:-1.8px;margin:10px 0 12px}
+  .hero-copy>p:not(.hero-eyebrow){font-size:15px;line-height:1.6;margin:0}
+  .hero-foot,.hero-bottom{display:none}
+  .hero-art.hb{margin-top:16px}
+  .hb-stage{height:clamp(230px,70vw,340px)}
+  .hb-hint{margin-bottom:8px;font-size:12px}
+  .hb-controls{gap:6px}
+  .hb-controls button{padding:8px 13px}
+  .hero-picker{flex-wrap:nowrap}
+  .hero-picker button{min-width:26px}
+}
+
+/* Very narrow phones */
+@media(max-width:360px){
+  .hero h1{font-size:36px}
+  .hero-picker button.hero-play{margin-left:4px}
+}
+
+/* Phone held sideways: words and box side by side, sized to the short screen */
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px){
+  .hero{padding-top:70px;padding-bottom:48px}
+  .hero-grid{grid-template-columns:1fr 1fr;min-height:0;gap:20px}
+  .hero-copy{padding:0}
+  .hero-eyebrow{font-size:11px;letter-spacing:1px}
+  .hero h1{font-size:34px;letter-spacing:-1.4px;margin:8px 0}
+  .hero-copy>p:not(.hero-eyebrow){font-size:13px;line-height:1.55;margin:0}
+  .hero-foot,.hero-bottom,.hb-hint{display:none}
+  .hero-art.hb{margin:0}
+  .hb-stage{height:200px}
+  .hb-controls{gap:5px}
+  .hb-controls button{font-size:12px;padding:6px 10px;min-height:36px}
+}
+
+/* Keep the floating buttons off the hero text on small screens; they return on scroll */
+@media(max-width:720px),(max-height:500px){
+  .palette,.chat{transition:opacity .25s,visibility .25s}
+  .at-top .palette,.at-top .chat:not(:has(.chat-panel)){opacity:0;visibility:hidden}
+}
+
+/* Portrait tablets: keep the small heading line on one row */
+@media(min-width:721px) and (max-width:900px){.hero-eyebrow{font-size:13px;letter-spacing:.5px}}
+
+/* Shrink the box while open so the flaps do not cover the text or links */
+@media(max-width:720px),(orientation:landscape) and (max-height:500px){
+  .hb-scale{transition:transform .5s ease}
+  .hb-stage.open .hb-scale{transform:translateY(22px) scale(calc(var(--fit,1) * .74))}
+}

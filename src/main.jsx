@@ -15,7 +15,7 @@ import './hero-desktop.css';
 import './sections-desktop.css';
 import './spacing.css';
 import './widths.css';
-import './process-style.css';
 import './look.css';
 import './footer-anim.css';
+import './process-anim.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);

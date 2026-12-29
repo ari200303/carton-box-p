@@ -2,7 +2,7 @@
    To undo: remove the widths.css import in main.jsx. */
 @media(min-width:721px){
   .container{width:min(1360px,calc(100% - 64px))}
-  main .road-track,main .road-ready,main .uses-grid{max-width:none;width:100%}
+  main main .uses-grid{max-width:none;width:100%}
 }
 
 /* Tablets and small laptops: two columns, so size the headline to its column */
@@ -23,7 +23,7 @@
    Change --side to make the gaps bigger or smaller. */
 :root{--side:clamp(16px,3vw,48px)}
 main section:not(#home) .container,.footer .container{width:calc(100% - 2 * var(--side));max-width:1720px}
-main .dispatch-media,main .dispatch-steps,main .road-track,main .road-ready,main .uses-grid{max-width:none;width:100%}
+main .dispatch-media,main .dispatch-steps,main main .uses-grid{max-width:none;width:100%}
 @media(min-width:1001px){
   main .dispatch-media img{height:clamp(180px,100svh - 440px,460px)}
 }

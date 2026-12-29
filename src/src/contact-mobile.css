@@ -1,0 +1,30 @@
+/* "Let's make something fit" on phones and tablets.
+   To undo: remove the contact-mobile.css import in main.jsx. */
+
+/* Phones */
+@media(max-width:720px){
+  .section.contact{padding-top:44px;padding-bottom:44px}
+  .contact-grid{gap:22px}
+  .contact-intro h2{font-size:clamp(34px,11vw,52px);letter-spacing:-1.8px;margin:0 0 12px}
+  .contact-intro p{font-size:15px;line-height:1.6;margin:0;max-width:none}
+  .contact-extra{flex-direction:row;align-items:baseline;gap:10px;margin:14px 0 0}
+  .contact-direct{display:flex;align-items:center;min-height:44px;margin:0}
+  .quote-form{padding:20px 16px;border-radius:12px}
+  .form-intro{margin-bottom:16px}
+  .form-intro h3{font-size:22px}
+  .quote-form label{font-size:13px;margin-bottom:12px;gap:5px}
+  .quote-form input,.quote-form select{min-height:48px}
+  .form-submit{justify-content:center;min-height:52px}
+}
+
+/* Upright tablets: full-width form, so box type names are not cut off */
+@media(min-width:721px) and (max-width:900px) and (orientation:portrait){
+  .contact-grid{grid-template-columns:1fr;gap:32px;max-width:640px}
+  .contact-intro p{max-width:none}
+  .contact-extra{margin-top:20px}
+}
+
+/* Keep the floating buttons off the form on small screens */
+@media(max-width:720px),(max-height:500px){
+  .at-form .palette,.at-form .chat:not(:has(.chat-panel)){opacity:0;visibility:hidden}
+}

@@ -1,0 +1,13 @@
+/* Space above and below every section.
+   --top leaves room for the menu: raise it for a bigger gap, lower it for a smaller one.
+   To undo: remove the spacing.css import in main.jsx. */
+:root{--top:84px;--bottom:28px}
+@media(max-height:700px){:root{--top:80px;--bottom:20px}}
+@media(max-width:720px){:root{--top:80px;--bottom:32px}}
+
+/* Menu links now jump to the very start of a section */
+html{scroll-padding-top:0}
+
+main section[id]:not(#home):not(#solutions){padding-top:var(--top);padding-bottom:var(--bottom)}
+main #solutions .materials-detail{padding-top:36px;padding-bottom:var(--bottom)}
+main #helper > *{align-items:start}

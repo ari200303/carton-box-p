@@ -6,12 +6,8 @@ const small = window.matchMedia('(max-width: 720px)').matches ? '-sm' : '';
 // Backgrounds behind the home page. They change every few seconds; add or remove entries here.
 const shade = 'linear-gradient(90deg,#050d0bf2 0%,#050d0bcc 50%,#050d0b80 100%)';
 const scenes = [
-  { name: 'Ocean studio', image: 'radial-gradient(ellipse at 75% 40%,#1596ad 0,#06303f 55%,#031b24 100%)' },
-  { name: 'Emerald studio', image: 'radial-gradient(ellipse at 75% 40%,#1f8a67 0,#0b2b24 55%,#061a15 100%)' },
   { name: 'Factory floor', image: `${shade},url(/images/factory${small}.webp)` },
-  { name: 'Midnight blue', image: 'radial-gradient(ellipse at 75% 40%,#3c5cc4 0,#0c1530 55%,#060b1c 100%)' },
   { name: 'Warehouse', image: `${shade},url(/images/dispatch${small}.webp)` },
-  { name: 'Royal plum', image: 'radial-gradient(ellipse at 75% 40%,#9b3fae 0,#2a1138 55%,#160720 100%)' },
 ];
 
 export default function HeroBackground() {

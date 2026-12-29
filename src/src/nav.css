@@ -1,0 +1,59 @@
+/* ===== Transparent, animated navigation =====
+   To undo: remove the nav.css import in main.jsx. */
+
+/* Sits over the page, with no fill, border or shadow */
+.site-header,.scrolled .site-header{position:fixed;top:0;left:0;right:0;z-index:30;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+.hero{padding-top:90px}
+
+/* Once scrolled: clear glass, so the menu stays readable over the page.
+   For no glass at all, delete the next two rules. */
+.site-header::before{content:'';position:absolute;inset:0;z-index:-1;background:#ffffff73;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);opacity:0;transition:opacity .4s,background-color .4s}
+.scrolled .site-header::before{opacity:1}
+.nav-dark .site-header::before{background:#0c153066}
+
+/* White text over dark sections, navy over light ones */
+.site-header .brand,.site-header .nav>a:not(.nav-cta),.site-header .brand-type small,.site-header .menu-button{color:var(--ink);transition:color .3s}
+.nav-dark .site-header .brand,.nav-dark .site-header .nav>a:not(.nav-cta),.nav-dark .site-header .brand-type small,.nav-dark .site-header .menu-button{color:#fff}
+.nav-dark .site-header .menu-button{border-color:#ffffff70}
+.site-header .nav-cta{color:#fff;border:1px solid transparent}
+.nav-dark .site-header .nav-cta{border-color:#ffffff66;background:#ffffff1a}
+.nav-dark .site-header .nav-cta:hover{background:#ffffff33}
+
+/* Underline that grows from the middle, for hover and the current section */
+.site-header .nav>a:not(.nav-cta){position:relative;text-decoration:none}
+.site-header .nav>a:not(.nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:3px;background:var(--marigold);transform:scaleX(0);transition:transform .3s ease}
+.site-header .nav>a:not(.nav-cta):hover::after,.site-header .nav>a:not(.nav-cta):focus-visible::after,.site-header .nav>a[aria-current="true"]:not(.nav-cta)::after{transform:scaleX(1)}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Header shrinks a little on scroll */
+  .header-inner{transition:height .3s,min-height .3s,padding .3s}
+  .brand-logo{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .brand:hover .brand-logo{transform:rotate(-8deg) scale(1.1)}
+
+  /* Links drop in one after another when the page loads */
+  .site-header .nav>a{animation:navDrop .5s ease-out backwards;transition:color .3s,translate .2s,background-color .3s}
+  .site-header .nav>a:hover{translate:0 -2px}
+  .nav>a:nth-child(1){animation-delay:.10s!important}
+  .nav>a:nth-child(2){animation-delay:.17s!important}
+  .nav>a:nth-child(3){animation-delay:.24s!important}
+  .nav>a:nth-child(4){animation-delay:.31s!important}
+  .nav>a:nth-child(5){animation-delay:.38s!important}
+  .nav>a:nth-child(6){animation-delay:.45s!important}
+  .nav>a:nth-child(7){animation-delay:.52s!important}
+  .nav>a:nth-child(8){animation-delay:.59s!important}
+
+  /* A light sweeps across "Get a quote" */
+  .site-header .nav-cta{position:relative;overflow:hidden}
+  .site-header .nav-cta::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);animation:navShine 4s 1.5s ease-in-out infinite}
+}
+@keyframes navDrop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes navShine{0%{left:-60%}30%,100%{left:130%}}
+
+/* Phones and tablets: the drop-down menu is frosted so it stays readable */
+@media(max-width:1060px){
+  .site-header .nav{background:#fff}
+  .site-header .nav>a:not(.nav-cta),.nav-dark .site-header .nav>a:not(.nav-cta){color:var(--ink)}
+  .site-header .nav>a:not(.nav-cta)::after{right:auto;width:44px;bottom:-4px}
+  .nav-dark .site-header .nav .nav-cta{background:var(--ink)}
+}
+@media(max-width:720px){.hero{padding-top:72px}}

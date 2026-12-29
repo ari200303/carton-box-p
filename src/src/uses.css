@@ -1,0 +1,71 @@
+/* ===== Industry cards: smaller, with icons and accents ===== */
+.uses-grid{max-width:1040px;margin-left:auto;margin-right:auto;gap:22px}
+.uses-grid .use-card{position:relative;border-bottom:5px solid var(--marigold)}
+.uses-grid .use-photo img{height:160px;width:100%;aspect-ratio:auto;object-fit:cover}
+.uses-grid .use-body{position:relative;padding:0 20px 20px;display:flex;flex-direction:column;flex:1}
+
+/* Round icon badge sitting on the edge of the photo */
+.uses-grid .use-body::before{content:'';flex:none;align-self:flex-end;position:relative;z-index:2;width:54px;height:54px;margin-top:-28px;border-radius:50%;border:4px solid #fff;background:var(--icon) center/26px no-repeat,var(--marigold);box-shadow:0 8px 18px #0003;transition:rotate .35s,scale .35s}
+.uses-grid .use-card:hover .use-body::before{rotate:-10deg;scale:1.1}
+.uses-grid .use-card:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E")}
+.uses-grid .use-card:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'/%3E%3C/svg%3E")}
+.uses-grid .use-card:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3'/%3E%3C/svg%3E")}
+
+.uses-grid .use-body h3{margin:0 0 6px;font-size:18px}
+.uses-grid .use-body p{margin:0 0 14px;font-size:13px}
+/* Feature points as small tags */
+.uses-grid .use-body ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 18px;padding:0;border:0}
+.uses-grid .use-body li{width:auto;margin:0;padding:6px 11px;border:0;border-radius:30px;background:var(--blue-wash);font-size:12px;font-weight:700;color:var(--ink)}
+.uses-grid .use-body li::before{content:none}
+.uses-grid .use-body>a{margin-top:auto;text-align:center}
+
+@media(min-width:600px) and (max-width:860px){
+  .uses-grid .use-photo img{height:100%}
+  .uses-grid .use-body{padding-top:16px}
+  .uses-grid .use-body::before{margin:0 0 10px;align-self:flex-start}
+}
+
+/* ----- Extra design ----- */
+.uses{position:relative;isolation:isolate;overflow:hidden}
+.uses::before,.uses::after{content:'';position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,var(--marigold),transparent);opacity:.22}
+.uses::before{top:-120px;left:-100px}
+.uses::after{bottom:-140px;right:-100px}
+.uses-head h2::after{content:'';display:block;width:90px;height:5px;margin:16px auto 0;border-radius:5px;background:var(--marigold);transition:width .9s .3s ease}
+.uses-grid .use-photo{position:relative;overflow:hidden}
+.uses-grid .use-body a{transition:filter .2s,letter-spacing .25s}
+.uses-grid .use-body a:hover{filter:brightness(1.35);letter-spacing:.3px}
+.uses-more ul li{transition:translate .2s,background .2s,color .2s}
+.uses-more ul li:hover{translate:0 -4px;background:var(--ink);color:#fff}
+
+/* ----- Animations ----- */
+@media(prefers-reduced-motion:no-preference){
+  /* heading line draws itself */
+  .uses-head.reveal h2::after{width:0}
+  .uses-head.reveal.is-visible h2::after{width:90px}
+
+  /* soft background glows drift */
+  .uses::before{animation:usDrift 12s ease-in-out infinite alternate}
+  .uses::after{animation:usDrift 15s ease-in-out infinite alternate-reverse}
+
+  /* cards arrive one after another, then their parts follow */
+  .uses-grid .use-card:nth-child(2){transition-delay:.15s}
+  .uses-grid .use-card:nth-child(3){transition-delay:.3s}
+  .uses-grid .use-card.is-visible li{animation:usPop .45s cubic-bezier(.3,1.6,.5,1) backwards}
+  .uses-grid .use-card.is-visible li:nth-child(1){animation-delay:.6s}
+  .uses-grid .use-card.is-visible li:nth-child(2){animation-delay:.75s}
+  .uses-grid .use-card.is-visible li:nth-child(3){animation-delay:.9s}
+
+  /* floating icons */
+  .uses-grid .use-body::before{animation:usFloat 3s ease-in-out infinite}
+  .uses-grid .use-card:nth-child(2) .use-body::before{animation-delay:-1s}
+  .uses-grid .use-card:nth-child(3) .use-body::before{animation-delay:-2s}
+
+  /* photo zoom and light sweep on hover */
+  .uses-grid .use-photo img{transition:scale .7s ease}
+  .uses-grid .use-card:hover .use-photo img{scale:1.1}
+  .uses-grid .use-photo::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff80,transparent);transform:skewX(-20deg);pointer-events:none}
+  .uses-grid .use-card:hover .use-photo::after{left:130%;transition:left .8s ease}
+}
+@keyframes usDrift{to{translate:80px 50px;scale:1.2}}
+@keyframes usPop{from{opacity:0;scale:.5}}
+@keyframes usFloat{50%{translate:0 -6px}}
